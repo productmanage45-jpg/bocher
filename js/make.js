@@ -262,7 +262,6 @@ function lesBoss(L,only){
   let ids=[];for(let i=stA(L);i<=stZ(L);i++)ids=ids.concat(idsOf(i));const seenH={};ids=ids.filter(id=>{if(id[0]==="c"&&/hove/.test(id)){const g=id.slice(0,9);if(seenH[g])return false;seenH[g]=1;}return true;});
   const hard=ids.filter(id=>!known(id)),easy=shuffle(ids.filter(known)),n=Math.min(RULE.boss,Math.max(12,hard.length));
   let a=shuffle(hard).concat(easy).slice(0,n);const q=shuffle(a).map(id=>{let x=any(id);if(x.look==="tf")x=wMc(id.slice(2));return x;});
-  let ps=[];for(let i=stA(L);i<=stZ(L);i++)ps=ps.concat(C.levels[i].p);shuffle(ps).slice(0,2).forEach(p=>q.push(pTr(p)));
   shuffle(Object.keys(S.cr).filter(id=>LEVOF[id]<stA(L))).concat(shuffle(ids)).slice(0,Math.max(0,10-q.length)).forEach(id=>q.push(any(id)));return ok(q);
 }
 /* a test over a stretch of levels, two or three from each */

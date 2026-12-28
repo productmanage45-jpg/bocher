@@ -30,8 +30,8 @@ const NODES=[{k:"words",i:"star",y:"נייע ווערטער",e:"New words"},{k:"
 /* Bocher: a level of words has new words and, when there are some, the possuk; a level of a skill
    has its lesson (and the shoresh hunt for shoroshim). The last level of a stage ends with the Big Boss. */
 const nodesOf=L=>{const v=C.levels[L],a=[];
-  if(v.mix){a.push(5);if(v.p.length)a.push(2);}
-  else{if(v.w.length)a.push(0);if(v.a||v.r||v.c||v.t||v.b||v.x)a.push(1);if(v.r)a.push(4);if(v.p.length)a.push(2);}
+  if(v.mix){a.push(5);}
+  else{if(v.w.length)a.push(0);if(v.a||v.r||v.c||v.t||v.b||v.x)a.push(1);if(v.r)a.push(4);}
   if(L===stZ(L))a.push(3);return a;};
 const nodePos=(L,n)=>nodesOf(L).indexOf(n);
 function topicName(L){const v=C.levels[L];
