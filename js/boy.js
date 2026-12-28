@@ -14,6 +14,9 @@ while(SCENES.length<C.plan.units.length)SCENES.push(SCENES[SCENES.length%7]);
     ["איך בין הערשל!","איך בין דער בחור!"],["I'm Hershel!","I'm Bocher!"],
     ["הערשל","בחור"],["Hershel","Bocher"]];
   const fix=s=>{let t=s;SWAP.forEach(p=>{if(t.indexOf(p[0])>=0)t=t.split(p[0]).join(p[1]);});
+    /* once the boy typed his name, the boy on the screen is him: "צמח", "צמחס ספרים" */
+    const n=typeof S!=="undefined"&&S&&S.name?S.name:"";
+    if(n)t=t.split("דער בחור").join(n).split("בחור").join(n).split("Bocher").join(n);
     return t.replace(/פ[\u05BC\u05BF]/g,"פ").replace(/[\uFB44\uFB4E]/g,"פ");};
   const skip=n=>{const e=n.parentElement;return !e||!!e.closest(".he,[lang=he],script,style");};
   function walk(root){
