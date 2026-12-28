@@ -1,0 +1,15 @@
+/* Bocher: the boy is a picture, not a drawing */
+img.deer{display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.tabs img.deer{width:32px;height:32px}.logo img.deer{width:44px;height:64px}
+.talk img.deer{height:auto;max-height:190px}.fb img.deer{height:70px}
+/* his closet was drawn on the deer: put away until there is art for the boy */
+#closet,.shop{display:none}
+/* draw a line from the word to its meaning */
+.lhint{text-align:center;color:var(--dim);font-size:16px}
+.lines{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 22%;touch-action:none;user-select:none}
+.lnsvg{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:1}
+.lnsvg line{stroke-width:6;stroke-linecap:round}.lnsvg line.tmp{stroke-dasharray:2 10}
+.lcol{display:grid;gap:12px;align-content:start;position:relative;z-index:2}
+.lb{background:var(--card);border:2px solid var(--line2);border-bottom-width:5px;border-radius:17px;min-height:64px;padding:5px 10px;font-size:18px;line-height:1.2;display:flex;align-items:center;justify-content:center}
+.lb .he{font-size:31px}.lb.sel{border-color:var(--c);background:var(--sel)}
+.lb.done{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 18%,var(--card));box-shadow:0 0 0 3px var(--lc);cursor:default}
