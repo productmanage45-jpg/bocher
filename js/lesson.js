@@ -95,7 +95,7 @@ const line=(l,s,b)=>'<div class="lin" dir="rtl">'+l[1].map((w,i)=>'<button type=
 
 const on=(m,sel,f)=>m.querySelectorAll(sel).forEach(b=>b.onclick=()=>{if(!R||R.lock)return;f(b,+b.dataset.i);});
 const WIRE={
- mc(q,m){on(m,".opt",(b,i)=>{R.sel=i;m.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));check();});},
+ mc(q,m){on(m,".opt",(b,i)=>{snd("tap");R.sel=i;m.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));can(true);});},
  tap(q,m){R.sel=[];on(m,".til",(b,i)=>{snd("tap");const a=R.sel.indexOf(i);a<0?R.sel.push(i):R.sel.splice(a,1);b.classList.toggle("sel",a<0);can(R.sel.length>0);});},
  line(q,m){R.sel=[];on(m,".lw",(b,i)=>{snd("tap");const a=R.sel.indexOf(i);if(a>=0)R.sel.splice(a,1);else{if(R.sel.length>=q.want.length)R.sel=q.want.length===1?[]:R.sel.slice(0,-1);R.sel.push(i);}
    m.querySelectorAll(".lw").forEach(x=>{const n=R.sel.indexOf(+x.dataset.i);x.classList.toggle("sel",n>=0);x.dataset.n=q.want.length>1&&n>=0?n+1:"";});can(R.sel.length===q.want.length);});},
@@ -158,7 +158,7 @@ function result(good,q,marked){
   if(!marked){if(q.k==="poss"&&!good){mark(R.badIds,false);mark(q.ids.filter(i=>R.badIds.indexOf(i)<0),true);}else mark(q.ids,good);}
   if(good){R.right++;R.row++;R.top=Math.max(R.top,R.row);R.hits++;}else{R.wrong++;R.row=0;q.ids.forEach(i=>{if(R.miss.indexOf(i)<0)R.miss.push(i);});}
   /* what he missed comes back at the end, until he gets it */
-  if(!good&&R.kind!=="boss"&&R.kind!=="test"){let z=q;if(q.k==="mc"&&q.nw)z=wMc(q.ids[0].slice(2));else if(q.k!=="poss"&&q.k!=="build"&&q.ids.length)z=any(q.ids[0]);R.q.push(Object.assign({},z,{again:1,nw:0}));}
+  if(!good&&R.kind!=="boss"&&R.kind!=="test"&&R.q.length<13){let z=q;if(q.k==="mc"&&q.nw)z=wMc(q.ids[0].slice(2));else if(q.k!=="poss"&&q.k!=="build"&&q.ids.length)z=any(q.ids[0]);R.q.push(Object.assign({},z,{again:1,nw:0}));}
   if(R.kind==="boss"&&good){snd("hit");const r=$("#rock");r.classList.remove("hit");void r.offsetWidth;r.classList.add("hit");}else if(!marked||good)snd(good?"ok":"no");
   bar();const f=$("#foot");
   const hint=R.kind==="boss"||R.kind==="test";
@@ -167,7 +167,7 @@ function result(good,q,marked){
   if(R.kind==="boss"&&R.hits>=Math.ceil(R.asked*RULE.pass-1e-9)&&!R.won){R.won=1;}
   const tok=R.tok=(R.tok||0)+1,go=()=>{if(R&&R.tok===tok){R.tok++;next();}};
   $("#chk").onclick=()=>{snd("tap");go();};$("#chk").focus({preventScroll:true});
-  if(good)setTimeout(go,f.querySelector(".fb p")?1700:900);
+  if(good)setTimeout(go,120);
 }
 /* ---- the end of a lesson ---- */
 function finish(){
